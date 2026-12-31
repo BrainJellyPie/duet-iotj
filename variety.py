@@ -1,0 +1,7 @@
+"""ARI in the ten homes of the first group for networks trained with labeled sessions, virtual couples of the test apartment, and virtual couples of 5, 15, and 53 CASAS homes; the first two also in all 50 homes. usage: variety.py"""
+from lab import *
+M_ = CACHE + 'main/'; R_ = CACHE + 'extra/'; r = np.random.default_rng(0); ci = lambda x: np.percentile(np.asarray(x)[r.integers(0, len(x), (10000, len(x)))].mean(1), [2.5, 97.5]).round(3).tolist(); Y = np.load(M_ + 'homes_0_0_Duet.npz')['y']; h = lambda P: score(P, Y)[:, 0].reshape(10, 32).mean(1)
+L_ = pickle.load(open(R_ + 'labels_only.pkl', 'rb')); A = pickle.load(open(R_ + 'apart.pkl', 'rb')); Q = {'labels': np.mean([h(L_['homes', s, 0]) for s in (0, 1, 2)], 0), '1': np.mean([A[s][:10] for s in range(5)], 0), '5': h(np.load(M_ + 'abl_0_homes_5.npz')['test']), '15': h(np.load(M_ + 'abl_0_homes_15.npz')['test']), '53': h(np.load(M_ + 'homes_0_0_Duet.npz')['test'])}
+for k, v in Q.items(): print(k, v.mean().round(3), ci(v))
+Yf = {f: np.load(M_ + f'homes_{f}_0_Duet.npz')['y'] for f in range(5)}; l50 = np.mean([np.concatenate([score(L_['homes', s, f], Yf[f])[:, 0].reshape(10, 32).mean(1) for f in range(5)]) for s in (0, 1, 2)], 0); a50 = np.mean([A[s] for s in range(5)], 0); print('50 homes: labels', l50.mean().round(3), ci(l50), 'one apartment', a50.mean().round(3), ci(a50))
+import json; json.dump({k: v.tolist() for k, v in Q.items()} | {'labels50': l50.tolist(), 'apart50': a50.tolist()}, open(R_ + 'variety.json', 'w'))

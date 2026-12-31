@@ -1,0 +1,14 @@
+{
+ "S4 separator": 0.005,
+ "TF-GridNet": 0.005,
+ "SepFormer": 0.002,
+ "Link classifier": 0.005,
+ "Conv-TasNet": 0.005,
+ "LSTM-PIT": 0.005,
+ "Attractor network": 0.002,
+ "Deep clustering": 0.005,
+ "Behavior cloning": 0.005,
+ "DPRNN": 0.002,
+ "Graph Transformer": 0.005,
+ "Duet": 0.002
+}
